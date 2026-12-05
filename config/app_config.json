@@ -1,0 +1,16 @@
+{
+  "ci_id": "EDU-CFG-001",
+  "app_name": "EduTrack",
+  "version": "1.0.0",
+  "environment": "development",
+  "session_timeout_minutes": 30,
+  "max_login_attempts": 5,
+  "database": {
+    "engine": "sqlite",
+    "name": "edutrack.db"
+  },
+  "features": {
+    "pdf_export": false,
+    "qr_code": false
+  }
+}
