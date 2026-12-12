@@ -9,13 +9,29 @@ configuration identification, change control, status accounting and audit.
 
 ## Team & SCM Roles
 
-| No. | Name | SCM Role | GitHub |
+| No. | Name | SCM Role | Key Responsibilities | GitHub |
+|---|---|---|---|---|
+| 1 | Amirul | Project Manager (PM) | Schedule, resources, PM approvals, CSA coordination, project board | |
+| 2 | Alan | Configuration Manager | CI Register, baselines, branch protection, CSA report | [@Alantan97](https://github.com/Alantan97) |
+| 3 | Feez | Lead Developer | Check-out/check-in, branching, Pull Requests, merge conflict resolution | |
+| 4 | Atiqah | QA Lead | Controlled library testing, regression tests, CI/CD checks | |
+| 5 | Izzati | System / Security Architect | Technical & security impact analysis, CCB member | |
+
+## Folder Ownership
+
+| Folder / File | Owner | Contents | CI ID |
 |---|---|---|---|
-| 1 | | Project Manager (PM) | |
-| 2 | Alan | Configuration Manager | |
-| 3 | | Lead Developer | |
-| 4 | | QA Lead | |
-| 5 | | System / Security Architect | |
+| `docs/requirements/` | Amirul (PM) | `SRS.md` | EDU-SRS-001 |
+| `docs/design/` | Izzati (Architect) | `architecture.png`, `erd.png`, `use_case.png`, `SDD.md` | EDU-DES-001 – 004 |
+| `database/` | Izzati (Architect) | `schema.sql` | EDU-DB-001 |
+| `src/` | Feez (Lead Developer) | `login.py`, `portfolio.py` | EDU-SRC-001, 002 |
+| `docs/test/` | Atiqah (QA Lead) | `TestCases.md` | EDU-TC-001 |
+| `tests/` | Atiqah (QA Lead) | `test_login.py` | EDU-TC-002 |
+| `.github/workflows/` | Atiqah (QA Lead) | `ci.yml` | EDU-PIP-001 |
+| `docs/scm/` | Alan (Configuration Manager) | `CI_Register.md`, CSA log, v1.1.0 CSA report | – |
+| `config/` | Alan (Configuration Manager) | `app_config.json` | EDU-CFG-001 |
+| `release/` | Alan (Configuration Manager) | `RELEASE_NOTES.md` | EDU-REL-001 |
+| `README.md`, `.github/` templates | Alan (Configuration Manager) | Repository rules, CR and PR templates | – |
 
 ---
 
