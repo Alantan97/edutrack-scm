@@ -11,7 +11,7 @@ configuration identification, change control, status accounting and audit.
 
 | No. | Name | SCM Role | Key Responsibilities | GitHub |
 |---|---|---|---|---|
-| 1 | Amirul | Project Manager (PM) | Schedule, resources, PM approvals, CSA coordination, project board | |
+| 1 | Amirul | Project Manager (PM) | Schedule, resources, PM approvals, CSA coordination, project board | https://github.com/Mijique |
 | 2 | Alan | Configuration Manager | CI Register, baselines, branch protection, CSA report | [@Alantan97](https://github.com/Alantan97) |
 | 3 | Feez | Lead Developer | Check-out/check-in, branching, Pull Requests, merge conflict resolution | |
 | 4 | Atiqah | QA Lead | Controlled library testing, regression tests, CI/CD checks | |
