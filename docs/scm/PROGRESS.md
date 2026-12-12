@@ -1,16 +1,29 @@
 # EduTrack — Progress SCM dan Handoff Automasi
 
-Snapshot disahkan pada **12 Disember 2026**, waktu Malaysia. Semak keadaan GitHub terkini sebelum melaksanakan kerja daripada snapshot ini. Syarat penilaian berpandukan PDF DEQ3093 Group Assignment 1. [Repositori](https://github.com/Alantan97/edutrack-scm) · [Project #4](https://github.com/users/Alantan97/projects/4)
+Snapshot disahkan pada **13 Disember 2026**, waktu Malaysia. Semak keadaan GitHub terkini sebelum melaksanakan kerja daripada snapshot ini. Syarat penilaian berpandukan PDF DEQ3093 Group Assignment 1. [Repositori](https://github.com/Alantan97/edutrack-scm) · [Project #4](https://github.com/users/Alantan97/projects/4)
 
 ## Progress yang disahkan
 
+Project #4 mempunyai **23 repository Issues aktif dan 0 draft items**. Lima draf Izzati ditukar pada item Project sedia ada kepada [Issues #11–#15](https://github.com/Alantan97/edutrack-scm/issues?q=is%3Aissue+assignee%3AIzzatiRajmi). Sebanyak 17 Issues tambahan melengkapkan penjejakan kerja pasukan. Status semasa ialah **6 In Review**, **2 Ready** dan **15 Backlog**. [Master Board](https://github.com/users/Alantan97/projects/4/views/1)
+
+| View | Kandungan semasa |
+| --- | --- |
+| [Master Board](https://github.com/users/Alantan97/projects/4/views/1) | 23 Issues dengan status kerja untuk semakan PM. |
+| [CI & Baselines](https://github.com/users/Alantan97/projects/4/views/3) | 13 Configuration Items dan 3 tugasan baseline. [Requirement #23](https://github.com/Alantan97/edutrack-scm/issues/23) · [Design #24](https://github.com/Alantan97/edutrack-scm/issues/24) · [Product #25](https://github.com/Alantan97/edutrack-scm/issues/25) |
+| [CR Tracker](https://github.com/users/Alantan97/projects/4/views/4) dan [CSA Register](https://github.com/users/Alantan97/projects/4/views/5) | Empat Issues persediaan berstatus `Backlog`. Formal submission, CR lifecycle dan keputusan PM/CCB hanya direkod selepas Product Baseline dibekukan. [CR-001](https://github.com/Alantan97/edutrack-scm/issues/26) · [CR-002](https://github.com/Alantan97/edutrack-scm/issues/27) · [CR-003](https://github.com/Alantan97/edutrack-scm/issues/28) · [CR-004](https://github.com/Alantan97/edutrack-scm/issues/29) |
+| [Team Workload](https://github.com/users/Alantan97/projects/4/views/6) | Amirul 3, Alan 7, Feez 4, Atiqah 3 dan Izzati 6. |
+
+### Bukti kerja dan readiness
+
 | Rekod | Status dan bukti |
 | --- | --- |
-| EDU-SRS-001 | Issue #9 assigned kepada Mijique. Field Ci ID diisi, path PDF dan commit `ce2f36e` direkodkan, dan PR #7 merujuk kepada Issue #9. SRS berstatus `In Review` dengan sasaran `v1.0.0-req`. [Issue #9](https://github.com/Alantan97/edutrack-scm/issues/9) · [PR #7](https://github.com/Alantan97/edutrack-scm/pull/7) |
-| CI Izzati | Lima draft items assigned kepada IzzatiRajmi. EDU-DES-001 Architecture Diagram dan EDU-DES-004 SDD berstatus `In Review`. EDU-DES-002 ERD, EDU-DES-003 UML Use Case Diagram dan EDU-DB-001 Database Schema berstatus `Backlog`. [Team Workload](https://github.com/users/Alantan97/projects/4/views/6) · [CI & Baselines](https://github.com/users/Alantan97/projects/4/views/3) |
-| Artifak teammate | Lima PR terbuka menuju `develop`. Gunakan PR ini untuk mengesan kerja yang sudah dihantar. [Login #4](https://github.com/Alantan97/edutrack-scm/pull/4) · [Portfolio #5](https://github.com/Alantan97/edutrack-scm/pull/5) · [Test Cases #6](https://github.com/Alantan97/edutrack-scm/pull/6) · [SRS #7](https://github.com/Alantan97/edutrack-scm/pull/7) · [SDD #8](https://github.com/Alantan97/edutrack-scm/pull/8) |
-| CI Register | 13 entri. Padankan path, status, PR dan baseline dengan artifak sebenar. Selaraskan requirement IDs antara SRS, System Overview, code dan test cases. [CI Register](CI_Register.md) · [System Overview](../requirements/EduTrack_System_Overview.md) |
-| Baseline, CR dan pipeline | Semakan menunjukkan 0 Git tags, 0 CR Issues, 0 GitHub Actions workflows dan 0 runs. Automasi terbina dalam GitHub Projects sudah dikonfigurasi. [Tags](https://github.com/Alantan97/edutrack-scm/tags) · [Issues](https://github.com/Alantan97/edutrack-scm/issues) · [Actions](https://github.com/Alantan97/edutrack-scm/actions) |
+| SRS | `EDU-SRS-001` kekal `In Review`. PDF sudah di-commit pada branch `srs` di `ce2f36e`; integrasi menunggu review dan kelulusan. [Issue #9](https://github.com/Alantan97/edutrack-scm/issues/9) · [PR #7](https://github.com/Alantan97/edutrack-scm/pull/7) |
+| Design dan schema | Architecture dan SDD berstatus `In Review` dengan bukti PDF SDD dalam PR #8. ERD, UML Use Case Diagram dan Database Schema berstatus `Backlog` sementara artifak design dan schema disahkan. [Architecture #11](https://github.com/Alantan97/edutrack-scm/issues/11) · [ERD #12](https://github.com/Alantan97/edutrack-scm/issues/12) · [Use Case #13](https://github.com/Alantan97/edutrack-scm/issues/13) · [SDD #14](https://github.com/Alantan97/edutrack-scm/issues/14) · [Schema #15](https://github.com/Alantan97/edutrack-scm/issues/15) · [PR #8](https://github.com/Alantan97/edutrack-scm/pull/8) |
+| Source dan QA | Login, portfolio dan dokumen test cases berstatus `In Review`. Setiap Issue memautkan PR dan commit yang diserahkan. Keputusan QA dalam PDF masih memerlukan build SHA dan execution logs untuk disahkan. [Login #16](https://github.com/Alantan97/edutrack-scm/issues/16) · [Portfolio #17](https://github.com/Alantan97/edutrack-scm/issues/17) · [Test Cases #19](https://github.com/Alantan97/edutrack-scm/issues/19) |
+| Configuration dan readiness produk | Config berada pada `main` dan `develop`. Automated login tests, pipeline dan Release Notes mempunyai Issues penjejakan. Semakan mengesahkan **0 Git tags**, **0 GitHub Actions workflows** dan **0 runs**. [Config #18](https://github.com/Alantan97/edutrack-scm/issues/18) · [Login Tests #20](https://github.com/Alantan97/edutrack-scm/issues/20) · [Pipeline #21](https://github.com/Alantan97/edutrack-scm/issues/21) · [Release Notes #22](https://github.com/Alantan97/edutrack-scm/issues/22) · [Actions](https://github.com/Alantan97/edutrack-scm/actions) |
+| Pentadbiran dan serahan | Tracking Issues tersedia untuk pengesahan branch protection, CSA Report dan traceability matrix, serta reflection dan bukti serahan. [Branch protection #30](https://github.com/Alantan97/edutrack-scm/issues/30) · [CSA #31](https://github.com/Alantan97/edutrack-scm/issues/31) · [Serahan #32](https://github.com/Alantan97/edutrack-scm/issues/32) |
+
+Status kerja direkodkan dalam Issues dan Project #4. Pemilik setiap Issue mengemas kini status dan menambah pautan bukti apabila artifak, review atau keputusan sebenar tersedia. CI Register kekal sebagai rujukan ID, path dan versi yang perlu diselaraskan dengan bukti GitHub. [Issues](https://github.com/Alantan97/edutrack-scm/issues) · [CI Register](CI_Register.md)
 
 ## Pelan automasi mengikut urutan
 
