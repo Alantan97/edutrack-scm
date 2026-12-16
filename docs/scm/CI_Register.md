@@ -44,3 +44,4 @@
 | Date | CI ID | Change | Version | Related CR | Updated by |
 |---|---|---|---|---|---|
 | 2026-12-05 | All | Register created | – | – | Configuration Manager |
+| 2026-12-15 | EDU-SRS-001 | Approved for Requirement Baseline | 1.0 | – | Configuration Manager |
