@@ -11,6 +11,7 @@
   },
   "features": {
     "pdf_export": false,
-    "qr_code": false
+    "qr_code": false,
+    "query_cache": true
   }
 }
