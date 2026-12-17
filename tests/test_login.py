@@ -177,10 +177,6 @@ def test_auth_03a_four_failures_do_not_lock(auth, config):
     assert auth.login(STUDENT_A, PASSWORD).success is True
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="CR-001: account is not locked after repeated failed attempts (v1.0.0 defect)",
-)
 def test_auth_03a_fifth_failure_locks_account(auth, config):
     max_attempts = config["max_login_attempts"]
 

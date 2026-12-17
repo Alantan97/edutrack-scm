@@ -1,8 +1,8 @@
 """
 EduTrack - Login / Authentication Module
 CI ID   : EDU-SRC-001
-Version : 1.0
-Covers  : FR-01, NFR-01, workflow W1, BR-01, BR-07
+Version : 1.1
+Covers  : FR-01, NFR-01 (CR-001 account lock fix), workflow W1, BR-01, BR-07
 
 Simplified prototype: users are kept in memory (no database yet).
 Passwords are stored as salted hashes (PBKDF2-SHA256, Python standard library).
@@ -125,6 +125,9 @@ class AuthService:
 
         # W1 step 4: wrong password
         user.failed_attempts += 1
+        if user.failed_attempts >= self.config["max_login_attempts"]:
+            user.is_locked = True
+            return LoginResult(False, MSG_LOCKED)
         return LoginResult(False, MSG_INVALID)
 
     def logout(self, session_id):

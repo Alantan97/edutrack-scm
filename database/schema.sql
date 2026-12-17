@@ -2,7 +2,7 @@
 -- EduTrack: Student Portfolio & Assessment Management System
 -- Database Schema Script
 -- CI ID    : EDU-DB-001
--- Version  : 1.0
+-- Version  : 1.1 (CR-003)
 -- Baseline : v1.0.0-prod
 -- Owner    : System / Security Architect
 -- DBMS     : MySQL 8.0
@@ -101,3 +101,5 @@ CREATE INDEX idx_portfolio_student  ON portfolios(student_id);
 CREATE INDEX idx_item_portfolio     ON portfolio_items(portfolio_id);
 CREATE INDEX idx_assessment_item    ON assessments(item_id);
 CREATE INDEX idx_audit_user_time    ON login_audit(user_id, created_at);
+-- CR-003 (NFR-02): list a portfolio's items by date without a full scan
+CREATE INDEX idx_item_portfolio_date ON portfolio_items(portfolio_id, uploaded_at);
