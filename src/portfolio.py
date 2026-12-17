@@ -199,6 +199,8 @@ class PortfolioService:
                  f"Exported on {date.today().isoformat()}", ""]
         for item in items:
             lines.append(f"{item.item_date.isoformat()}  [{item.category}]  {item.title}")
+            if item.description:
+                lines.append(f"    {item.description}")
         lines += ["", f"Scan the QR code or visit {verify_url} to verify this portfolio."]
 
         # NFR-05: the verification page only keeps the name and item titles
