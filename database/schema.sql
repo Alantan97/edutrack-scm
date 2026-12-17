@@ -101,3 +101,4 @@ CREATE INDEX idx_portfolio_student  ON portfolios(student_id);
 CREATE INDEX idx_item_portfolio     ON portfolio_items(portfolio_id);
 CREATE INDEX idx_assessment_item    ON assessments(item_id);
 CREATE INDEX idx_audit_user_time    ON login_audit(user_id, created_at);
+CREATE INDEX idx_portfolio_student ON PortfolioItem(student_id);
