@@ -1,5 +1,80 @@
 # EduTrack Release Notes
 
+**CI ID:** EDU-REL-001 | **Current release:** v1.1.0 | **Maintained by:** Configuration Manager
+
+Newest release first. Each release is a tagged baseline on `main`.
+
+---
+
+# Release v1.1.0
+
+| Item | Detail |
+|---|---|
+| Release | v1.1.0 (tag `v1.1.0`) |
+| Release date | 18 December 2026 |
+| Prepared by | Configuration Manager |
+| Approved by | Change Control Board (CCB) |
+| Previous release | v1.0.0 (`v1.0.0-prod`) |
+| Change Requests included | CR-001, CR-002, CR-003 |
+| Change Requests not included | CR-004 (rejected by CCB) |
+
+## 1. Summary
+
+This release adds the three approved Change Requests since v1.0.0: one defect fix, one new feature and one performance improvement. Every change went through a CR, impact analysis, approval, a reviewed Pull Request and the automated pipeline before it was merged.
+
+## 2. Changes
+
+| CR | Type | Change | Pull Request |
+|---|---|---|---|
+| CR-001 | Defect fix | The account is now locked after 5 failed login attempts (NFR-01). | #51 |
+| CR-002 | New feature | Students can export their portfolio as a PDF with a QR verification link (new FR-09). | #52, #53 |
+| CR-003 | Performance | A student's portfolio list now loads from a per-student index instead of scanning all items (NFR-02). A matching database index was added. | #54 |
+
+CR-004 (AI chatbot) was rejected by the CCB because of high cost, privacy risk (NFR-05) and being out of scope. Its record is kept in GitHub Issue #55.
+
+## 3. Configuration Items Changed
+
+| CI ID | Item | File | v1.0.0 | v1.1.0 | CR |
+|---|---|---|---|---|---|
+| EDU-SRS-001 | Software Requirements Specification | `docs/requirements/SRS.pdf` | 1.0 | 1.1 | CR-002 |
+| EDU-SRC-001 | Login / Authentication Module | `src/login.py` | 1.0 | 1.1 | CR-001 |
+| EDU-SRC-002 | Student Portfolio Module | `src/portfolio.py` | 1.0 | 1.2 | CR-002, CR-003 |
+| EDU-CFG-001 | Application Configuration | `config/app_config.json` | 1.0 | 1.2 | CR-002, CR-003 |
+| EDU-DB-001 | Database Schema Script | `database/schema.sql` | 1.0 | 1.1 | CR-003 |
+| EDU-TC-002 | Automated Tests | `tests/test_login.py`, `tests/test_portfolio_export.py` | 1.0 | 1.1 | CR-001, CR-002 |
+| EDU-REL-001 | Release Notes | `release/RELEASE_NOTES.md` | 1.0 | 1.1 | – |
+
+All other CIs (EDU-DES-001 to 004, EDU-TC-001, EDU-PIP-001) are unchanged from v1.0.0.
+
+## 4. Configuration
+
+| Setting | v1.0.0 | v1.1.0 |
+|---|---|---|
+| Application version | 1.0.0 | 1.1.0 |
+| PDF export (`pdf_export`) | Disabled | Enabled |
+| QR code (`qr_code`) | Disabled | Enabled |
+| Query cache (`query_cache`) | – | Enabled |
+| Session timeout | 30 minutes | 30 minutes |
+| Max login attempts | 5 | 5 |
+
+## 5. Test Results
+
+- Automated tests run on GitHub Actions (Python 3.10, 3.11 and 3.12) for every Pull Request and push to `develop` and `main`.
+- Result: **60 passed, 0 failed** (32 login tests, 28 portfolio export tests).
+- The CR-001 expected failure from v1.0.0 has been removed because the defect is fixed.
+
+## 6. Known Issues
+
+None.
+
+## 7. How to Roll Back
+
+If a serious problem is found, `main` can be returned to the previous baseline by checking out tag `v1.0.0-prod`. No data migration is needed: the new database index can be dropped safely.
+
+---
+
+# Release v1.0.0
+
 | Item | Detail |
 |---|---|
 | CI ID | EDU-REL-001 |
