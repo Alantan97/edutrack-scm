@@ -10,8 +10,8 @@
     "name": "edutrack.db"
   },
   "features": {
-    "pdf_export": false,
-    "qr_code": false,
+    "pdf_export": true,
+    "qr_code": true,
     "query_cache": true
   }
 }
