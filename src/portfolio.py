@@ -1,8 +1,8 @@
 """
 EduTrack - Student Portfolio Module
 CI ID   : EDU-SRC-002
-Version : 1.2
-Covers  : FR-03, FR-04, FR-09 (CR-002), NFR-02 (CR-003), NFR-05, workflow W2, BR-02, BR-03
+Version : 1.1
+Covers  : FR-03, FR-04, FR-09 (CR-002), NFR-05, workflow W2, BR-02, BR-03
 
 Simplified prototype: portfolio items are kept in memory (no database yet).
 """
@@ -117,7 +117,6 @@ class PortfolioService:
         self.course_students = {}     # lecturer_id -> set of student_ids in their courses
         self.exports = {}             # verification_code -> {"student_name", "titles"}
         self.features = features if features is not None else load_features()
-        self._by_student = {}         # CR-003: student_id -> set of item_ids
         self._next_id = 1
 
     # ----- FR-03 / W2: upload -----
@@ -131,18 +130,13 @@ class PortfolioService:
                              description, file_path, item_date)
         self.items[item.item_id] = item
         self._next_id += 1
-        self._by_student.setdefault(student_id, set()).add(item.item_id)
         return item
 
     # ----- FR-04: view, search, filter -----
 
     def list_items(self, student_id, category=None, keyword=None):
         """Return a student's items, optionally filtered by category and/or keyword."""
-        if self.features.get("query_cache"):
-            # CR-003 (NFR-02): look up only this student's items
-            result = [self.items[i] for i in sorted(self._by_student.get(student_id, ()))]
-        else:
-            result = [i for i in self.items.values() if i.student_id == student_id]
+        result = [i for i in self.items.values() if i.student_id == student_id]
         if category:
             validate_category(category)
             result = [i for i in result if i.category == category]
@@ -173,7 +167,6 @@ class PortfolioService:
 
     def delete_item(self, student_id, item_id):
         self._own_item(student_id, item_id)
-        self._by_student.get(student_id, set()).discard(item_id)
         del self.items[item_id]
 
     # ----- FR-04 / NFR-05: lecturer view -----
