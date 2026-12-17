@@ -1,15 +1,23 @@
 """
 EduTrack - Student Portfolio Module
 CI ID   : EDU-SRC-002
-Version : 1.0
-Covers  : FR-03, FR-04, NFR-05, workflow W2, BR-02, BR-03
+Version : 1.1
+Covers  : FR-03, FR-04, FR-09 (CR-002), NFR-05, workflow W2, BR-02, BR-03
 
 Simplified prototype: portfolio items are kept in memory (no database yet).
 """
 
+import json
 import os
+import secrets
 from dataclasses import dataclass, field
 from datetime import date, datetime
+from pathlib import Path
+
+CONFIG_PATH = Path(__file__).resolve().parent.parent / "config" / "app_config.json"
+
+# FR-09: base address printed inside the QR code
+VERIFY_BASE_URL = "https://edutrack.example/verify/"
 
 # BR-02: accepted file types and maximum size
 ALLOWED_EXTENSIONS = (".pdf", ".docx", ".jpg", ".png")
@@ -51,10 +59,64 @@ def validate_category(category):
         raise PortfolioError(f"Category must be one of {CATEGORIES}.")
 
 
+@dataclass
+class PortfolioExport:
+    """FR-09: result of exporting a portfolio."""
+    student_id: int
+    verification_code: str
+    verify_url: str       # the text stored in the QR code
+    pdf_bytes: bytes
+    created_at: datetime = field(default_factory=datetime.now)
+
+
+def load_features(path=CONFIG_PATH):
+    """Read the feature switches from EDU-CFG-001."""
+    with open(path, encoding="utf-8") as f:
+        return json.load(f).get("features", {})
+
+
+def _pdf_text(text):
+    """Escape characters that have a special meaning inside a PDF string."""
+    return text.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+
+
+def build_simple_pdf(lines):
+    """Build a one-page PDF with plain text lines (no extra library needed)."""
+    content = ["BT", "/F1 11 Tf", "50 800 Td", "14 TL"]
+    for line in lines:
+        content.append(f"({_pdf_text(line)}) Tj T*")
+    content.append("ET")
+    stream = "\n".join(content).encode("latin-1", "replace")
+
+    objects = [
+        b"<< /Type /Catalog /Pages 2 0 R >>",
+        b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] "
+        b"/Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
+        b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+        b"<< /Length " + str(len(stream)).encode() + b" >>\nstream\n" + stream + b"\nendstream",
+    ]
+
+    pdf = bytearray(b"%PDF-1.4\n")
+    offsets = []
+    for number, body in enumerate(objects, start=1):
+        offsets.append(len(pdf))
+        pdf += f"{number} 0 obj\n".encode() + body + b"\nendobj\n"
+    xref_start = len(pdf)
+    pdf += f"xref\n0 {len(objects) + 1}\n0000000000 65535 f \n".encode()
+    for offset in offsets:
+        pdf += f"{offset:010d} 00000 n \n".encode()
+    pdf += f"trailer\n<< /Size {len(objects) + 1} /Root 1 0 R >>\n".encode()
+    pdf += f"startxref\n{xref_start}\n%%EOF\n".encode()
+    return bytes(pdf)
+
+
 class PortfolioService:
-    def __init__(self):
+    def __init__(self, features=None):
         self.items = {}               # item_id -> PortfolioItem
         self.course_students = {}     # lecturer_id -> set of student_ids in their courses
+        self.exports = {}             # verification_code -> {"student_name", "titles"}
+        self.features = features if features is not None else load_features()
         self._next_id = 1
 
     # ----- FR-03 / W2: upload -----
@@ -118,6 +180,41 @@ class PortfolioService:
         if student_id not in self.course_students.get(lecturer_id, set()):
             raise PermissionError("Student is not in any of your courses.")
         return self.list_items(student_id)
+
+    # ----- FR-09 (CR-002): export portfolio as PDF with QR code -----
+
+    def export_portfolio(self, student_id, student_name):
+        """Create a PDF of the student's portfolio and a QR verification link."""
+        if not self.features.get("pdf_export") or not self.features.get("qr_code"):
+            raise PortfolioError("Portfolio export is not enabled.")
+
+        items = self.list_items(student_id)
+        if not items:
+            raise PortfolioError("Portfolio is empty. Add an item before exporting.")
+
+        code = secrets.token_hex(8)
+        verify_url = VERIFY_BASE_URL + code
+
+        lines = [f"EduTrack Portfolio - {student_name}",
+                 f"Exported on {date.today().isoformat()}", ""]
+        for item in items:
+            lines.append(f"{item.item_date.isoformat()}  [{item.category}]  {item.title}")
+            if item.description:
+                lines.append(f"    {item.description}")
+        lines += ["", f"Scan the QR code or visit {verify_url} to verify this portfolio."]
+
+        # NFR-05: the verification page only keeps the name and item titles
+        self.exports[code] = {"student_name": student_name,
+                              "titles": [item.title for item in items]}
+
+        return PortfolioExport(student_id, code, verify_url, build_simple_pdf(lines))
+
+    def verify_export(self, verification_code):
+        """What a person sees after scanning the QR code (limited data only)."""
+        record = self.exports.get(verification_code)
+        if record is None:
+            raise PortfolioError("Invalid or unknown verification code.")
+        return record
 
     # ----- helpers -----
 
